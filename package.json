@@ -1,0 +1,41 @@
+{
+  "name": "hanuman-buddy",
+  "productName": "Hanuman Buddy",
+  "version": "1.0.0",
+  "description": "A desktop buddy: little Hanuman flies in with his gada to remind you to drink water, stretch and rest your eyes.",
+  "author": "jaisudhakar",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "desktopName": "hanuman-buddy.desktop",
+  "homepage": "https://github.com/jaisudhakar/Hanuman-charmly",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test test/*.test.js",
+    "preview": "node tools/build-preview.js",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "node tools/dist-win.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.jaisudhakar.hanumanbuddy",
+    "files": ["src/**", "assets/icon.png", "assets/tray.png", "package.json"],
+    "directories": { "output": "dist" },
+    "artifactName": "HanumanBuddy-${version}-${os}-${arch}.${ext}",
+    "win": { "target": ["nsis", "portable"], "icon": "assets/icon.png" },
+    "portable": { "artifactName": "HanumanBuddy-${version}-portable.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "syncDesktopName": true,
+      "maintainer": "jaisudhakar <noreply@github.com>",
+      "executableArgs": ["--ozone-platform=x11"]
+    }
+  }
+}
